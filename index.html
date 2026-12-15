@@ -98,6 +98,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .copy-instruction-step{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;margin-right:4px}
 .copy-instruction-arrow{display:inline-block;margin:0 8px;color:var(--accent)}
 @media(max-width:380px){.copy-instruction-arrow{display:block;margin:4px 0}}
+.toy-entry + .toy-entry{border-top:1px solid var(--divider);margin-top:22px;padding-top:18px}
+.toy-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.toy-heading h3{font-size:16px}.remove-toy{width:auto;padding:8px 12px;font-size:12px}
 </style>
 </head>
 <body>
@@ -153,88 +155,95 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       </div>
     </div>
 
+    <div class="card-sub">Можно добавить до трёх игрушек. Контакты и доставка общие, параметры и срок изготовления — для каждой игрушки отдельно.</div>
+    <div id="toy-entries"><section class="toy-entry">
+      <div class="toy-heading"><h3>Игрушка <span class="toy-number">1</span></h3><button type="button" class="remove-toy btn btn-secondary hidden" onclick="removeToy(this)">Удалить</button></div>
     <div class="section-lbl">О малыше</div>
     <div class="form-grid">
       <div class="fg">
         <label>Вес, г</label>
-        <input id="o-weight" type="number" min="1" placeholder="3200" oninput="syncWeightFromOrder()">
+        <input id="o-weight" data-field="o-weight" type="number" min="1" placeholder="3200" oninput="syncWeightFromOrder(this)">
       </div>
       <div class="fg">
         <label>Рост, см</label>
-        <input id="o-height" type="number" min="1" placeholder="56">
+        <input id="o-height" data-field="o-height" type="number" min="1" placeholder="56">
       </div>
       <div class="fg span2">
         <label>Пол малыша</label>
         <div class="radio-group">
-          <label class="radio-opt"><input type="radio" name="gender" value="Мальчик"><span class="card-btn">Мальчик</span></label>
-          <label class="radio-opt"><input type="radio" name="gender" value="Девочка"><span class="card-btn">Девочка</span></label>
+          <label class="radio-opt"><input type="radio" name="gender" data-name="gender" value="Мальчик"><span class="card-btn">Мальчик</span></label>
+          <label class="radio-opt"><input type="radio" name="gender" data-name="gender" value="Девочка"><span class="card-btn">Девочка</span></label>
         </div>
       </div>
     </div>
 
     <div class="section-lbl">Игрушка</div>
     <div class="fg">
-      <label id="toy-label">Какую игрушку хотите?</label>
+      <label id="toy-label" data-field="toy-label">Какую игрушку хотите?</label>
       <div class="radio-group toy-group" role="radiogroup" aria-labelledby="toy-label">
-        <label class="radio-opt"><input type="radio" name="toy" value="Мишка"><span class="card-btn">Мишка</span></label>
-        <label class="radio-opt"><input type="radio" name="toy" value="Мышка"><span class="card-btn">Мышка</span></label>
-        <label class="radio-opt"><input type="radio" name="toy" value="Зайка"><span class="card-btn">Зайка</span></label>
-        <label class="radio-opt"><input type="radio" name="toy" value="Котик"><span class="card-btn">Котик</span></label>
+        <label class="radio-opt"><input type="radio" name="toy" data-name="toy" value="Мишка"><span class="card-btn">Мишка</span></label>
+        <label class="radio-opt"><input type="radio" name="toy" data-name="toy" value="Мышка"><span class="card-btn">Мышка</span></label>
+        <label class="radio-opt"><input type="radio" name="toy" data-name="toy" value="Зайка"><span class="card-btn">Зайка</span></label>
+        <label class="radio-opt"><input type="radio" name="toy" data-name="toy" value="Котик"><span class="card-btn">Котик</span></label>
       </div>
     </div>
     <div class="fg">
-      <label id="toy-color-label">Цвет зверушки</label>
-      <div class="radio-group color-group" role="radiogroup" aria-labelledby="toy-color-label" onchange="toggleToyColorNote()">
-        <label class="radio-opt"><input type="radio" name="toy-color" value="Серый"><span class="card-btn"><span class="color-swatch" style="background:#AAA9A5" aria-hidden="true"></span><span>Серый</span></span></label>
-        <label class="radio-opt"><input type="radio" name="toy-color" value="Белый" aria-describedby="toy-color-note"><span class="card-btn"><span class="color-swatch" style="background:#FFFFFF" aria-hidden="true"></span><span>Белый</span></span></label>
-        <label class="radio-opt"><input type="radio" name="toy-color" value="Бежевый (классический)" checked><span class="card-btn"><span class="color-swatch" style="background:#D8C2A4" aria-hidden="true"></span><span>Бежевый<span class="color-caption">(классический)</span></span></span></label>
+      <label id="toy-color-label" data-field="toy-color-label">Цвет зверушки</label>
+      <div class="radio-group color-group" role="radiogroup" aria-labelledby="toy-color-label" onchange="toggleToyColorNote(this.closest('.toy-entry'))">
+        <label class="radio-opt"><input type="radio" name="toy-color" data-name="toy-color" value="Серый"><span class="card-btn"><span class="color-swatch" style="background:#AAA9A5" aria-hidden="true"></span><span>Серый</span></span></label>
+        <label class="radio-opt"><input type="radio" name="toy-color" data-name="toy-color" value="Белый" aria-describedby="toy-color-note"><span class="card-btn"><span class="color-swatch" style="background:#FFFFFF" aria-hidden="true"></span><span>Белый</span></span></label>
+        <label class="radio-opt"><input type="radio" name="toy-color" data-name="toy-color" value="Бежевый (классический)" checked><span class="card-btn"><span class="color-swatch" style="background:#D8C2A4" aria-hidden="true"></span><span>Бежевый<span class="color-caption">(классический)</span></span></span></label>
       </div>
-      <div class="alert alert-orange hidden" id="toy-color-note" role="status">
+      <div class="alert alert-orange hidden" id="toy-color-note" data-field="toy-color-note" role="status">
         Белая ткань может немного просвечивать, поэтому гранулы наполнителя иногда заметны. Пожалуйста, берегите изделие от влажной стирки 🤍
       </div>
     </div>
     <div class="card-sub" style="margin:-6px 0 12px">В стоимость уже входит наряд для малыша — комбинезончик и воротничок.</div>
     <label class="checkbox-row">
-      <input type="checkbox" id="o-emb" onchange="toggleEmb()">
+      <input type="checkbox" id="o-emb" data-field="o-emb" onchange="toggleEmb(this.closest('.toy-entry'))">
       <span>Добавить вышивку имени малыша на игрушке (+400 ₽)</span>
     </label>
-    <div class="fg hidden" id="emb-name-row" style="padding-left:24px">
+    <div class="fg hidden" id="emb-name-row" data-field="emb-name-row" style="padding-left:24px">
       <label>Имя для вышивки</label>
-      <input id="o-emb-name" placeholder="Например, Мия">
+      <input id="o-emb-name" data-field="o-emb-name" placeholder="Например, Мия">
     </div>
     <label class="checkbox-row">
-      <input type="checkbox" id="o-bow">
+      <input type="checkbox" id="o-bow" data-field="o-bow">
       <span>Добавить повязку-бантик на голову (+200 ₽)</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" id="o-cap">
+      <input type="checkbox" id="o-cap" data-field="o-cap">
       <span>Добавить праздничный колпачок на голову (+300 ₽)</span>
     </label>
 
     <div class="section-lbl">Срок изготовления</div>
     <div class="fg">
       <div class="radio-group" style="flex-direction:column">
-        <label class="radio-opt" style="min-width:0"><input type="radio" name="timing" value="month" checked onchange="toggleTiming()"><span class="card-btn" style="justify-content:flex-start;text-align:left">Выбрать месяц изготовления</span></label>
-        <label class="radio-opt" style="min-width:0"><input type="radio" name="timing" value="rush" onchange="toggleTiming()"><span class="card-btn" style="justify-content:flex-start;text-align:left">Срочно, в течение 1–2 недель (+3 500 ₽)</span></label>
+        <label class="radio-opt" style="min-width:0"><input type="radio" name="timing" data-name="timing" value="month" checked onchange="toggleTiming(this.closest('.toy-entry'))"><span class="card-btn" style="justify-content:flex-start;text-align:left">Выбрать месяц изготовления</span></label>
+        <label class="radio-opt" style="min-width:0"><input type="radio" name="timing" data-name="timing" value="rush" onchange="toggleTiming(this.closest('.toy-entry'))"><span class="card-btn" style="justify-content:flex-start;text-align:left">Срочно, в течение 1–2 недель (+3 500 ₽)</span></label>
       </div>
     </div>
-    <div id="timing-month-block">
+    <div id="timing-month-block" data-field="timing-month-block">
       <div class="fg">
         <label>Желаемый месяц и год изготовления</label>
-        <input id="o-month" type="month" min="2026-11" placeholder="Месяц и год">
+        <input id="o-month" data-field="o-month" type="month" min="2026-11" placeholder="Месяц и год">
       </div>
       <label class="checkbox-row">
-        <input type="checkbox" id="o-day-toggle" onchange="toggleDay()">
+        <input type="checkbox" id="o-day-toggle" data-field="o-day-toggle" onchange="toggleDay(this.closest('.toy-entry'))">
         <span>Нужно к определённому числу</span>
       </label>
-      <div class="fg hidden" id="day-row" style="padding-left:24px">
+      <div class="fg hidden" id="day-row" data-field="day-row" style="padding-left:24px">
         <label>Число</label>
-        <input id="o-day" type="number" min="1" max="31" placeholder="Например, 15">
+        <input id="o-day" data-field="o-day" type="number" min="1" max="31" placeholder="Например, 15">
       </div>
     </div>
-    <div class="alert alert-orange hidden" id="timing-rush-note">
+    <div class="alert alert-orange hidden" id="timing-rush-note" data-field="timing-rush-note">
       Изготовим за 1–2 недели с доплатой 3 500 ₽. Точную дату согласуем в Директе.
     </div>
+
+    </section></div>
+    <button type="button" class="btn btn-secondary" id="add-toy" onclick="addToy()">+ Добавить игрушку</button>
+    <div class="alert" id="order-total" role="status"></div>
 
     <div class="section-lbl">Доставка</div>
     <div class="form-grid">
@@ -340,7 +349,9 @@ function goToOrder(){
   document.getElementById('step1').classList.add('hidden');
   const s2=document.getElementById('step2');
   s2.classList.remove('hidden');s2.classList.add('fade-in');
-  document.getElementById('o-weight').value=document.getElementById('q-weight').value;
+  const firstWeight=document.querySelector('.toy-entry [data-field="o-weight"]');
+  firstWeight.value=document.getElementById('q-weight').value;
+  updateOrderTotal();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function backToStep1(){
@@ -353,31 +364,32 @@ function backToStep2(){
   document.getElementById('step2').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function syncWeightFromOrder(){
-  document.getElementById('q-weight').value=document.getElementById('o-weight').value;
+function syncWeightFromOrder(input){
+  if(input&&input!==document.querySelector('.toy-entry [data-field="o-weight"]'))return;
+  document.getElementById('q-weight').value=input.value;
   onWeightInput();
 }
-function toggleToyColorNote(){
-  const white=radioVal('toy-color')==='Белый';
-  document.getElementById('toy-color-note').classList.toggle('hidden',!white);
+function toggleToyColorNote(root=document){
+  const white=radioVal('toy-color',root)==='Белый';
+  toyField(root,'toy-color-note').classList.toggle('hidden',!white);
 }
-function toggleEmb(){
-  const on=document.getElementById('o-emb').checked;
-  document.getElementById('emb-name-row').classList.toggle('hidden',!on);
+function toggleEmb(root=document){
+  const on=toyField(root,'o-emb').checked;
+  toyField(root,'emb-name-row').classList.toggle('hidden',!on);
 }
-function toggleDay(){
-  const on=document.getElementById('o-day-toggle').checked;
-  document.getElementById('day-row').classList.toggle('hidden',!on);
-  if(!on)document.getElementById('o-day').value='';
+function toggleDay(root=document){
+  const on=toyField(root,'o-day-toggle').checked;
+  toyField(root,'day-row').classList.toggle('hidden',!on);
+  if(!on)toyField(root,'o-day').value='';
 }
-function toggleTiming(){
-  const rush=radioVal('timing')==='rush';
-  document.getElementById('timing-month-block').classList.toggle('hidden',rush);
-  document.getElementById('timing-rush-note').classList.toggle('hidden',!rush);
+function toggleTiming(root=document){
+  const rush=radioVal('timing',root)==='rush';
+  toyField(root,'timing-month-block').classList.toggle('hidden',rush);
+  toyField(root,'timing-rush-note').classList.toggle('hidden',!rush);
   if(rush){
-    document.getElementById('o-month').value='';
-    document.getElementById('o-day-toggle').checked=false;
-    toggleDay();
+    toyField(root,'o-month').value='';
+    toyField(root,'o-day-toggle').checked=false;
+    toggleDay(root);
   }
 }
 function formatInsta(el){
@@ -385,8 +397,9 @@ function formatInsta(el){
   el.value=val?'@'+val:'';
 }
 
-function v(id){return document.getElementById(id).value.trim();}
-function radioVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+function toyField(root,id){return root.querySelector('[data-field="'+id+'"]')||document.getElementById(id);}
+function v(id,root=document){return toyField(root,id).value.trim();}
+function radioVal(name,root=document){const el=root.querySelector('input[data-name="'+name+'"]:checked');return el?el.value:'';}
 const RU_MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function monthLbl(mv){
   if(!mv)return'';
@@ -395,20 +408,20 @@ function monthLbl(mv){
   return RU_MONTHS[m-1]+' '+y;
 }
 
-function goToSummary(){
-  const name=v('o-name'),phone=v('o-phone'),insta=v('o-insta'),weight=v('o-weight'),height=v('o-height');
-  const gender=radioVal('gender'),toy=radioVal('toy'),toyColor=radioVal('toy-color');
-  const timing=radioVal('timing');
+function buildToySummary(root){
+  const name=v('o-name',root),phone=v('o-phone',root),insta=v('o-insta',root),weight=v('o-weight',root),height=v('o-height',root);
+  const gender=radioVal('gender',root),toy=radioVal('toy',root),toyColor=radioVal('toy-color',root);
+  const timing=radioVal('timing',root);
   const rushOn=timing==='rush';
-  const month=v('o-month');
-  const dayOn=document.getElementById('o-day-toggle').checked;
-  const day=v('o-day');
-  const city=v('o-city'),address=v('o-address');
-  const embOn=document.getElementById('o-emb').checked;
-  const embName=v('o-emb-name');
-  const bowOn=document.getElementById('o-bow').checked;
-  const capOn=document.getElementById('o-cap').checked;
-  const comment=v('o-comment');
+  const month=v('o-month',root);
+  const dayOn=toyField(root,'o-day-toggle').checked;
+  const day=v('o-day',root);
+  const city=v('o-city',root),address=v('o-address',root);
+  const embOn=toyField(root,'o-emb').checked;
+  const embName=v('o-emb-name',root);
+  const bowOn=toyField(root,'o-bow').checked;
+  const capOn=toyField(root,'o-cap').checked;
+  const comment=v('o-comment',root);
 
   if(!name){toast('Укажите ФИО');return;}
   if(!phone){toast('Укажите номер телефона');return;}
@@ -430,10 +443,7 @@ function goToSummary(){
   const total=toyPrice+(embOn?EMB_PRICE:0)+(bowOn?BOW_PRICE:0)+(capOn?CAP_PRICE:0);
   const prepay=Math.round(total*PREPAY_RATE);
 
-  let msg='Здравствуйте! Хочу оформить заказ на игрушку.\n\n';
-  msg+='ФИО: '+name+'\n';
-  msg+='Телефон: '+phone+'\n';
-  msg+='Instagram: '+insta+'\n\n';
+  let msg='';
   msg+='Вес малыша: '+weight+' г\n';
   msg+='Рост малыша: '+height+' см\n';
   msg+='Пол малыша: '+gender+'\n\n';
@@ -445,14 +455,25 @@ function goToSummary(){
   if(capOn)msg+='Праздничный колпачок на голову (+300 ₽)\n';
   msg+=rushOn?'Срок изготовления: срочно, 1–2 недели (+3 500 ₽)\n':'Желаемый месяц изготовления: '+monthLbl(month)+(dayOn&&day?', к '+day+' числу':'')+'\n';
   msg+='Стоимость игрушки: '+fmt(total)+'\n';
-  msg+='Предоплата 30%: '+fmt(prepay)+'\n\n';
-  msg+='Доставка: СДЭК\n';
-  msg+='Город: '+city+'\n';
-  msg+='Адрес / ПВЗ: '+address+'\n';
-  msg+='(доставка оплачивается отдельно при получении)\n\n';
-  msg+='Палитра одежды: выберем на следующем этапе\n';
-  if(comment)msg+='\nКомментарий: '+comment+'\n';
+  return {msg,total};
+}
 
+function goToSummary(){
+  const entries=[...document.querySelectorAll('.toy-entry')];
+  const items=[];
+  for(const [index,root] of entries.entries()){
+    const item=buildToySummary(root);
+    if(!item){root.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    items.push(item);
+  }
+  const total=items.reduce((sum,item)=>sum+item.total,0);
+  let msg='Здравствуйте! Хочу оформить заказ: '+items.length+' шт.\n\n';
+  msg+='ФИО: '+v('o-name')+'\nТелефон: '+v('o-phone')+'\nInstagram: '+v('o-insta')+'\n\n';
+  items.forEach((item,index)=>{msg+='Игрушка №'+(index+1)+'\n'+item.msg+'\n';});
+  msg+='Общая стоимость: '+fmt(total)+'\nПредоплата 30%: '+fmt(total*PREPAY_RATE)+'\n\n';
+  msg+='Доставка: СДЭК\nГород: '+v('o-city')+'\nАдрес / ПВЗ: '+v('o-address')+'\n(доставка оплачивается отдельно при получении)\n\n';
+  msg+='Палитра одежды: выберем на следующем этапе\n';
+  if(v('o-comment'))msg+='\nКомментарий: '+v('o-comment')+'\n';
   document.getElementById('summary-text').textContent=msg;
   document.getElementById('step2').classList.add('hidden');
   const s3=document.getElementById('step3');
@@ -474,8 +495,44 @@ async function copySummary(){
     document.body.removeChild(ta);
   }
 }
-toggleToyColorNote();
-window.addEventListener('pageshow',toggleToyColorNote);
+const toyTemplate=document.querySelector('.toy-entry').cloneNode(true);
+let toySequence=1;
+function updateOrderTotal(){
+  const entries=[...document.querySelectorAll('.toy-entry')];
+  let total=0,complete=true;
+  entries.forEach((root,index)=>{
+    root.querySelector('.toy-number').textContent=index+1;
+    root.querySelector('.remove-toy').classList.toggle('hidden',entries.length===1);
+    const base=calcPrice(v('o-weight',root));
+    if(base===null)complete=false;
+    total+=(base||0)+(radioVal('timing',root)==='rush'?RUSH_PRICE:0);
+    for(const [id,price] of [['o-emb',EMB_PRICE],['o-bow',BOW_PRICE],['o-cap',CAP_PRICE]])if(toyField(root,id).checked)total+=price;
+  });
+  document.getElementById('add-toy').disabled=entries.length>=3;
+  document.getElementById('order-total').textContent=complete?'Всего за '+entries.length+' шт.: '+fmt(total)+' · Предоплата 30%: '+fmt(total*PREPAY_RATE):'Укажите вес каждой игрушки от 1 до 5500 г для общего расчёта.';
+}
+function addToy(){
+  if(document.querySelectorAll('.toy-entry').length>=3)return;
+  const root=toyTemplate.cloneNode(true),suffix='-'+(++toySequence);
+  root.querySelectorAll('[id]').forEach(el=>{el.id+=suffix;});
+  root.querySelectorAll('[name]').forEach(el=>{el.name+=suffix;});
+  for(const attr of ['aria-labelledby','aria-describedby','for'])root.querySelectorAll('['+attr+']').forEach(el=>{el.setAttribute(attr,el.getAttribute(attr).split(' ').map(id=>id+suffix).join(' '));});
+  document.getElementById('toy-entries').appendChild(root);
+  updateOrderTotal();
+  root.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function removeToy(button){
+  if(document.querySelectorAll('.toy-entry').length<=1)return;
+  button.closest('.toy-entry').remove();
+  document.getElementById('q-weight').value=document.querySelector('.toy-entry [data-field="o-weight"]').value;
+  onWeightInput();
+  updateOrderTotal();
+}
+function refreshToyNotes(){document.querySelectorAll('.toy-entry').forEach(root=>toggleToyColorNote(root));updateOrderTotal();}
+document.getElementById('toy-entries').addEventListener('input',updateOrderTotal);
+document.getElementById('toy-entries').addEventListener('change',updateOrderTotal);
+refreshToyNotes();
+window.addEventListener('pageshow',refreshToyNotes);
 </script>
 </body>
 </html>
